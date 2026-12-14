@@ -3,424 +3,319 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2026</title>
+    <title>2026 — Matvey's Calendar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
         body {
-            background-color: #f8f9fa;
-            color: #333;
-            line-height: 1.6;
-            padding: 20px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            min-height: 100vh;
         }
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #4a6fa5;
-        }
-        h1 {
-            color: #2c3e50;
-            font-size: 2.2rem;
-            margin-bottom: 10px;
-        }
-        .year-label {
-            font-size: 1.3rem;
-            color: #4a6fa5;
-            font-weight: 600;
-            letter-spacing: 2px;
-        }
-        .calendar-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-            gap: 25px;
-            margin-bottom: 30px;
-        }
-        .month-card {
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            overflow: hidden;
-            transition: transform 0.3s;
-        }
-        .month-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.12);
-        }
-        .month-title {
-            background: #4a6fa5;
-            color: white;
-            text-align: center;
-            padding: 14px;
-            font-size: 1.4rem;
-            font-weight: 600;
-        }
-        .calendar-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        .calendar-table th {
-            padding: 12px 4px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            color: #2c5a7a;
-            border-bottom: 1px solid #ddd;
-        }
-        .calendar-table td {
-            text-align: center;
-            padding: 10px 5px;
-            font-size: 0.9rem;
-            border-radius: 8px;
-        }
-        .weekend {
-            background-color: #fff5ef;
-            color: #c7362b;
-            font-weight: 500;
-        }
-        .other-month {
-            color: #bbb;
-        }
-        .p1 { background-color: #d9f0d9; font-weight: 600; }
-        .p2 { background-color: #ffe0cc; font-weight: 600; }
-        .p3 { background-color: #e6e6fa; font-weight: 600; }
-        .p4 { background-color: #c0f0ee; font-weight: 600; }
-        .p5 { background-color: #ffd2b5; font-weight: 600; }
-        .p6 { background-color: #ffe0f0; font-weight: 600; }
-        .p7 { background-color: #fef3c7; font-weight: 600; }
-        .p8 { background-color: #b0e0c0; font-weight: 600; }
-        .p9 { background-color: #dbeafe; font-weight: 600; }
-        .p10 { background-color: #fdebd0; font-weight: 600; }
 
-        .lesson {
-            border: 2px solid #1e6bb8;
-            font-weight: 700;
-        }
-        .both1 { background-color: #d9f0d9; border: 2px solid #1e6bb8; font-weight: 700; }
-        .both2 { background-color: #ffe0cc; border: 2px solid #1e6bb8; font-weight: 700; }
-        .both3 { background-color: #e6e6fa; border: 2px solid #1e6bb8; font-weight: 700; }
-        .both4 { background-color: #c0f0ee; border: 2px solid #1e6bb8; font-weight: 700; }
-        .both5 { background-color: #ffd2b5; border: 2px solid #1e6bb8; font-weight: 700; }
-        .both6 { background-color: #ffe0f0; border: 2px solid #1e6bb8; font-weight: 700; }
-        .both7 { background-color: #fef3c7; border: 2px solid #1e6bb8; font-weight: 700; }
-        .both8 { background-color: #b0e0c0; border: 2px solid #1e6bb8; font-weight: 700; }
-        .both9 { background-color: #dbeafe; border: 2px solid #1e6bb8; font-weight: 700; }
-        .both10 { background-color: #fdebd0; border: 2px solid #1e6bb8; font-weight: 700; }
+        /* Package styling */
+        .pkg-1 { background-color: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+        .pkg-2 { background-color: #f3e8ff; color: #581c87; border: 1px solid #d8b4fe; }
+        .pkg-3 { background-color: #ffedd5; color: #7c2d12; border: 1px solid #fdba74; }
+        .pkg-4 { background-color: #ccfbf1; color: #134e4a; border: 1px solid #5eead4; }
+        .pkg-5 { background-color: #ffe4e6; color: #881337; border: 1px solid #fecdd3; }
+        .pkg-6 { background-color: #e0e7ff; color: #3730a3; border: 1px solid #a5b4fc; }
+        .pkg-7 { background-color: #fef3c7; color: #78350f; border: 1px solid #fde68a; }
+        .pkg-8 { background-color: #fae8ff; color: #86198f; border: 1px solid #f0abfc; }
+        .pkg-9 { background-color: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
+        .pkg-10 { background-color: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+        .pkg-11 { background-color: #fce7f3; color: #9d174d; border: 1px solid #fbcfe8; }
 
-        .legend {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 30px;
-            padding: 20px;
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-            max-width: 1400px;
-            margin-left: auto;
-            margin-right: auto;
+        /* Lesson Indicator (Mon / Wed) */
+        .has-lesson {
+            outline: 2px solid #2563eb;
+            outline-offset: -2px;
+            font-weight: 800 !important;
+            position: relative;
         }
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .legend-color {
-            width: 20px;
-            height: 20px;
-            border-radius: 4px;
-        }
-        .legend-border {
-            width: 20px;
-            height: 20px;
-            border-radius: 4px;
-            border: 2px solid;
-        }
-        .weekend-color { background-color: #FFF9F0; border: 1px solid #e74c3c; }
-        .package-1-color { background-color: #d9f0d9; border: 1px solid #90EE90; }
-        .package-2-color { background-color: #ffe0cc; border: 1px solid #FFDAB9; }
-        .package-3-color { background-color: #e6e6fa; border: 1px solid #E6E6FA; }
-        .package-4-color { background-color: #c0f0ee; border: 1px solid #40E0D0; }
-        .package-5-color { background-color: #ffd2b5; border: 1px solid #FFA07A; }
-        .package-6-color { background-color: #ffe0f0; border: 1px solid #FFB6C1; }
-        .package-7-color { background-color: #fef3c7; border: 1px solid #FFE4A0; }
-        .package-8-color { background-color: #b0e0c0; border: 1px solid #7FD8A0; }
-        .package-9-color { background-color: #dbeafe; border: 1px solid #93C5FD; }
-        .package-10-color { background-color: #fdebd0; border: 1px solid #FFD59E; }
-        .package-matvey-color { background-color: white; border: 2px solid #1e6bb8; }
-        .both-1-color { background-color: #d9f0d9; border: 2px solid #1e6bb8; }
-        .both-2-color { background-color: #ffe0cc; border: 2px solid #1e6bb8; }
-        .both-3-color { background-color: #e6e6fa; border: 2px solid #1e6bb8; }
-        .both-4-color { background-color: #c0f0ee; border: 2px solid #1e6bb8; }
-        .both-5-color { background-color: #ffd2b5; border: 2px solid #1e6bb8; }
-        .both-6-color { background-color: #ffe0f0; border: 2px solid #1e6bb8; }
-        .both-7-color { background-color: #fef3c7; border: 2px solid #1e6bb8; }
-        .both-8-color { background-color: #b0e0c0; border: 2px solid #1e6bb8; }
-        .both-9-color { background-color: #dbeafe; border: 2px solid #1e6bb8; }
-        .both-10-color { background-color: #fdebd0; border: 2px solid #1e6bb8; }
 
-        footer {
-            text-align: center;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #ddd;
-            color: #777;
-            font-size: 0.9rem;
+        .has-lesson::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            width: 5px;
+            height: 5px;
+            background-color: #2563eb;
+            border-radius: 50%;
+        }
+
+        .weekend-day {
+            background-color: #fff1f2;
+            color: #e11d48;
         }
     </style>
 </head>
-<body>
-    <div class="container">
-        <header>
-            <h1>2026</h1>
-            <div class="year-label">Matvey's Calendar</div>
+<body class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-6">
+        
+        <!-- Minimal Concise Centered Header -->
+        <header class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col items-center justify-center text-center gap-2">
+            <span class="px-3.5 py-1 rounded-lg bg-indigo-600 text-white font-extrabold text-sm tracking-wide">2026</span>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Matvey's Calendar</h1>
         </header>
+
+        <!-- Hover Info Bar -->
+        <div id="info-bar" class="hidden transition-all duration-200 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-md flex items-center justify-between text-sm">
+            <span id="info-date" class="font-bold text-indigo-300"></span>
+            <span id="info-status" class="bg-slate-800 px-3 py-1 rounded-lg text-xs font-semibold text-slate-200"></span>
+        </div>
+
         <main>
-            <div class="calendar-grid" id="calendar-container"></div>
-            <div class="legend">
-                <div class="legend-item"><div class="legend-color weekend-color"></div><span>Выходные дни</span></div>
-                <div class="legend-item"><div class="legend-color package-1-color"></div><span>Пакет 20 дней (февраль-март)</span></div>
-                <div class="legend-item"><div class="legend-color package-2-color"></div><span>Пакет 20 дней (март-апрель)</span></div>
-                <div class="legend-item"><div class="legend-color package-3-color"></div><span>Пакет 20 дней (апрель-май)</span></div>
-                <div class="legend-item"><div class="legend-color package-4-color"></div><span>Пакет 20 дней (май-июнь)</span></div>
-                <div class="legend-item"><div class="legend-color package-5-color"></div><span>Пакет 20 дней (июнь-июль)</span></div>
-                <div class="legend-item"><div class="legend-color package-6-color"></div><span>Пакет 20 дней (июль-август)</span></div>
-                <div class="legend-item"><div class="legend-color package-7-color"></div><span>Пакет 20 дней (август-сентябрь)</span></div>
-                <div class="legend-item"><div class="legend-color package-8-color"></div><span>Пакет 20 дней (сентябрь-октябрь)</span></div>
-                <div class="legend-item"><div class="legend-color package-9-color"></div><span>Пакет 20 дней (октябрь-ноябрь)</span></div>
-                <div class="legend-item"><div class="legend-color package-10-color"></div><span>Пакет 20 дней (ноябрь)</span></div>
-                <div class="legend-item"><div class="legend-border package-matvey-color"></div><span>Занятие Матвея</span></div>
-                <div class="legend-item"><div class="legend-border both-1-color"></div><span>1-й пакет + Матвей</span></div>
-                <div class="legend-item"><div class="legend-border both-2-color"></div><span>2-й пакет + Матвей</span></div>
-                <div class="legend-item"><div class="legend-border both-3-color"></div><span>3-й пакет + Матвей</span></div>
-                <div class="legend-item"><div class="legend-border both-4-color"></div><span>4-й пакет + Матвей</span></div>
-                <div class="legend-item"><div class="legend-border both-5-color"></div><span>5-й пакет + Матвей</span></div>
-                <div class="legend-item"><div class="legend-border both-6-color"></div><span>6-й пакет + Матвей</span></div>
-                <div class="legend-item"><div class="legend-border both-7-color"></div><span>7-й пакет + Матвей</span></div>
-                <div class="legend-item"><div class="legend-border both-8-color"></div><span>8-й пакет + Матвей</span></div>
-                <div class="legend-item"><div class="legend-border both-9-color"></div><span>9-й пакет + Матвей</span></div>
-                <div class="legend-item"><div class="legend-border both-10-color"></div><span>10-й пакет + Матвей</span></div>
-            </div>
+            <div id="calendar-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
         </main>
-        <footer>
-            <p>Календарь создан с использованием HTML, CSS и JavaScript</p>
-            <p>© 2026 Календарь с выделенными пакетами дней</p>
+
+        <footer class="text-center py-4 text-xs font-medium text-slate-400">
+            © 2026 Matvey's Calendar
         </footer>
     </div>
+
     <script>
         const monthNames = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
         const dayNames = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
         const year = 2026;
 
-        // 1: 4 февраля - 3 марта
-        const pkg1 = [
-            "2026-02-04","2026-02-05","2026-02-06",
-            "2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13",
-            "2026-02-16","2026-02-17","2026-02-18","2026-02-19","2026-02-20",
-            "2026-02-23","2026-02-24","2026-02-25","2026-02-26","2026-02-27",
-            "2026-03-02","2026-03-03"
-        ];
-
-        // 2: 4 марта - 31 марта
-        const pkg2 = [
-            "2026-03-04","2026-03-05","2026-03-06",
-            "2026-03-09","2026-03-10","2026-03-11","2026-03-12","2026-03-13",
-            "2026-03-16","2026-03-17","2026-03-18","2026-03-19","2026-03-20",
-            "2026-03-23","2026-03-24","2026-03-25","2026-03-26","2026-03-27",
-            "2026-03-30","2026-03-31"
-        ];
-
-        // 3: 1 апреля - 28 апреля
-        const pkg3 = [
-            "2026-04-01","2026-04-02","2026-04-03",
-            "2026-04-06","2026-04-07","2026-04-08","2026-04-09","2026-04-10",
-            "2026-04-13","2026-04-14","2026-04-15","2026-04-16","2026-04-17",
-            "2026-04-20","2026-04-21","2026-04-22","2026-04-23","2026-04-24",
-            "2026-04-27","2026-04-28"
-        ];
-
-        // 4: 29 апреля - 26 мая
-        const pkg4 = [
-            "2026-04-29","2026-04-30",
-            "2026-05-04","2026-05-05","2026-05-06","2026-05-07","2026-05-08",
-            "2026-05-11","2026-05-12","2026-05-13","2026-05-14","2026-05-15",
-            "2026-05-18","2026-05-19","2026-05-20","2026-05-21","2026-05-22",
-            "2026-05-25","2026-05-26"
-        ];
-
-        // 5: 27 мая - 23 июня
-        const pkg5 = [
-            "2026-05-27","2026-05-28","2026-05-29",
-            "2026-06-01","2026-06-02","2026-06-03","2026-06-04","2026-06-05",
-            "2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12",
-            "2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-19",
-            "2026-06-22","2026-06-23"
-        ];
-
-        // 6: 24 июня - 21 июля
-        const pkg6 = [
-            "2026-06-24","2026-06-25","2026-06-26",
-            "2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-03",
-            "2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10",
-            "2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17",
-            "2026-07-20","2026-07-21"
-        ];
-
-        // 7: 22 июля - 18 августа
-        const pkg7 = [
-            "2026-07-22","2026-07-23","2026-07-24",
-            "2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31",
-            "2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07",
-            "2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14",
-            "2026-08-17","2026-08-18"
-        ];
-
-        // 8: 19 августа - 15 сентября
-        const pkg8 = [
-            "2026-08-19","2026-08-20","2026-08-21",
-            "2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28",
-            "2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04",
-            "2026-09-07","2026-09-08","2026-09-09","2026-09-10","2026-09-11",
-            "2026-09-14","2026-09-15"
-        ];
-
-        // 9: 16 сентября - 13 октября
-        const pkg9 = [
-            "2026-09-16","2026-09-17","2026-09-18",
-            "2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25",
-            "2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02",
-            "2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09",
-            "2026-10-12","2026-10-13"
-        ];
-
-        // 10: 14 октября - 10 ноября
-        const pkg10 = [
-            "2026-10-14","2026-10-15","2026-10-16",
-            "2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23",
-            "2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30",
-            "2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06",
-            "2026-11-09","2026-11-10"
-        ];
-
-        // 11: НОЯБРЬСКИЙ ПАКЕТ (2 ноября - 27 ноября) - новый
-        const pkg11 = [
-            "2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06",
-            "2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13",
-            "2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20",
-            "2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"
+        const packages = [
+            { id: 1, name: "Пакет 1", period: "04 фев – 03 мар", colorClass: "pkg-1", days: [
+                "2026-02-04","2026-02-05","2026-02-06",
+                "2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13",
+                "2026-02-16","2026-02-17","2026-02-18","2026-02-19","2026-02-20",
+                "2026-02-23","2026-02-24","2026-02-25","2026-02-26","2026-02-27",
+                "2026-03-02","2026-03-03"
+            ]},
+            { id: 2, name: "Пакет 2", period: "04 мар – 31 мар", colorClass: "pkg-2", days: [
+                "2026-03-04","2026-03-05","2026-03-06",
+                "2026-03-09","2026-03-10","2026-03-11","2026-03-12","2026-03-13",
+                "2026-03-16","2026-03-17","2026-03-18","2026-03-19","2026-03-20",
+                "2026-03-23","2026-03-24","2026-03-25","2026-03-26","2026-03-27",
+                "2026-03-30","2026-03-31"
+            ]},
+            { id: 3, name: "Пакет 3", period: "01 апр – 28 апр", colorClass: "pkg-3", days: [
+                "2026-04-01","2026-04-02","2026-04-03",
+                "2026-04-06","2026-04-07","2026-04-08","2026-04-09","2026-04-10",
+                "2026-04-13","2026-04-14","2026-04-15","2026-04-16","2026-04-17",
+                "2026-04-20","2026-04-21","2026-04-22","2026-04-23","2026-04-24",
+                "2026-04-27","2026-04-28"
+            ]},
+            { id: 4, name: "Пакет 4", period: "29 апр – 26 май", colorClass: "pkg-4", days: [
+                "2026-04-29","2026-04-30",
+                "2026-05-04","2026-05-05","2026-05-06","2026-05-07","2026-05-08",
+                "2026-05-11","2026-05-12","2026-05-13","2026-05-14","2026-05-15",
+                "2026-05-18","2026-05-19","2026-05-20","2026-05-21","2026-05-22",
+                "2026-05-25","2026-05-26"
+            ]},
+            { id: 5, name: "Пакет 5", period: "27 май – 23 июн", colorClass: "pkg-5", days: [
+                "2026-05-27","2026-05-28","2026-05-29",
+                "2026-06-01","2026-06-02","2026-06-03","2026-06-04","2026-06-05",
+                "2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12",
+                "2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-19",
+                "2026-06-22","2026-06-23"
+            ]},
+            { id: 6, name: "Пакет 6", period: "24 июн – 21 июл", colorClass: "pkg-6", days: [
+                "2026-06-24","2026-06-25","2026-06-26",
+                "2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-03",
+                "2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10",
+                "2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17",
+                "2026-07-20","2026-07-21"
+            ]},
+            { id: 7, name: "Пакет 7", period: "22 июл – 18 авг", colorClass: "pkg-7", days: [
+                "2026-07-22","2026-07-23","2026-07-24",
+                "2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31",
+                "2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07",
+                "2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14",
+                "2026-08-17","2026-08-18"
+            ]},
+            { id: 8, name: "Пакет 8", period: "19 авг – 15 сен", colorClass: "pkg-8", days: [
+                "2026-08-19","2026-08-20","2026-08-21",
+                "2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28",
+                "2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04",
+                "2026-09-07","2026-09-08","2026-09-09","2026-09-10","2026-09-11",
+                "2026-09-14","2026-09-15"
+            ]},
+            { id: 9, name: "Пакет 9", period: "16 сен – 13 окт", colorClass: "pkg-9", days: [
+                "2026-09-16","2026-09-17","2026-09-18",
+                "2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25",
+                "2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02",
+                "2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09",
+                "2026-10-12","2026-10-13"
+            ]},
+            { id: 10, name: "Пакет 10", period: "14 окт – 10 ноя", colorClass: "pkg-10", days: [
+                "2026-10-14","2026-10-15","2026-10-16",
+                "2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23",
+                "2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30",
+                "2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06",
+                "2026-11-09","2026-11-10"
+            ]},
+            { id: 11, name: "Пакет 11 (Ноябрь)", period: "11 ноя – 08 дек", colorClass: "pkg-11", days: [
+                "2026-11-11","2026-11-12","2026-11-13",
+                "2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20",
+                "2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27",
+                "2026-11-30",
+                "2026-12-01","2026-12-02","2026-12-03","2026-12-04",
+                "2026-12-07","2026-12-08"
+            ]}
         ];
 
         const lessons = [
-            // 1
+            // Пакет 1
             "2026-02-04","2026-02-09","2026-02-11","2026-02-16","2026-02-18","2026-02-23","2026-02-25","2026-03-02",
-            // 2
+            // Пакет 2
             "2026-03-04","2026-03-09","2026-03-11","2026-03-16","2026-03-18","2026-03-23","2026-03-25","2026-03-30",
-            // 3
+            // Пакет 3
             "2026-04-01","2026-04-06","2026-04-08","2026-04-13","2026-04-15","2026-04-20","2026-04-22","2026-04-27",
-            // 4
+            // Пакет 4
             "2026-04-29","2026-05-04","2026-05-06","2026-05-11","2026-05-13","2026-05-18","2026-05-20","2026-05-25",
-            // 5
+            // Пакет 5
             "2026-05-27","2026-06-01","2026-06-03","2026-06-08","2026-06-10","2026-06-15","2026-06-17","2026-06-22",
-            // 6
+            // Пакет 6
             "2026-06-24","2026-06-29","2026-07-01","2026-07-06","2026-07-08","2026-07-13","2026-07-15","2026-07-20",
-            // 7
+            // Пакет 7
             "2026-07-22","2026-07-27","2026-07-29","2026-08-03","2026-08-05","2026-08-10","2026-08-12","2026-08-17",
-            // 8
+            // Пакет 8
             "2026-08-19","2026-08-24","2026-08-26","2026-08-31","2026-09-02","2026-09-07","2026-09-09","2026-09-14",
-            // 9
+            // Пакет 9
             "2026-09-16","2026-09-21","2026-09-23","2026-09-28","2026-09-30","2026-10-05","2026-10-07","2026-10-12",
-            // 10
+            // Пакет 10
             "2026-10-14","2026-10-19","2026-10-21","2026-10-26","2026-10-28","2026-11-02","2026-11-04","2026-11-09",
-            // 11 (ноябрь)
-            "2026-11-02","2026-11-04","2026-11-09","2026-11-11","2026-11-16","2026-11-18","2026-11-23","2026-11-25"
+            // Пакет 11 (Ноябрь-Декабрь)
+            "2026-11-11","2026-11-16","2026-11-18","2026-11-23","2026-11-25","2026-11-30","2026-12-02","2026-12-07"
         ];
 
-        function getDaysInMonth(y,m) { return new Date(y, m+1, 0).getDate(); }
-        function getFirstDayOfMonth(y,m) { const d = new Date(y,m,1).getDay(); return d===0 ? 6 : d-1; }
-        function formatDate(y,m,d) { return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
-        function isInPackage(pkg, y,m,d) { return pkg.includes(formatDate(y,m,d)); }
-        function isLesson(y,m,d) { return lessons.includes(formatDate(y,m,d)); }
+        function getDaysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
+        function getFirstDayOfMonth(y, m) { const d = new Date(y, m, 1).getDay(); return d === 0 ? 6 : d - 1; }
+        function formatDate(y, m, d) { return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`; }
 
-        function createMonthCalendar(y,m) {
-            const dim = getDaysInMonth(y,m);
-            const off = getFirstDayOfMonth(y,m);
-            const total = Math.ceil((off + dim)/7)*7;
-            let html = `<div class="month-card"><div class="month-title">${monthNames[m]} ${y}</div><table class="calendar-table"><thead><tr>`;
-            for (let wd of dayNames) {
-                const isW = (wd === "Сб" || wd === "Вс");
-                html += `<th${isW ? ' style="color:#e74c3c;"' : ''}>${wd}</th>`;
+        function getPackageInfo(dateStr) {
+            for (let pkg of packages) {
+                if (pkg.days.includes(dateStr)) return pkg;
             }
-            html += `</tr></thead><tbody>`;
+            return null;
+        }
+
+        function isLesson(dateStr) { return lessons.includes(dateStr); }
+
+        function createMonthCard(y, m) {
+            const dim = getDaysInMonth(y, m);
+            const off = getFirstDayOfMonth(y, m);
+            const total = Math.ceil((off + dim) / 7) * 7;
+
+            let html = `
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm transition-all duration-200 hover:shadow-md">
+                <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+                    <h3 class="font-bold text-slate-800">${monthNames[m]}</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-slate-100 text-slate-400 rounded-md">${y}</span>
+                </div>
+                <div class="grid grid-cols-7 gap-1 text-center mb-1">
+            `;
+
+            dayNames.forEach((wd, idx) => {
+                const isWk = idx >= 5;
+                html += `<div class="text-xs font-bold ${isWk ? 'text-rose-500' : 'text-slate-400'} py-1">${wd}</div>`;
+            });
+
+            html += `</div><div class="grid grid-cols-7 gap-1 text-center">`;
+
             let day = 1;
-            for (let i=0; i<total; i++) {
-                if (i%7===0) html += "<tr>";
-                if (i>=off && day<=dim) {
-                    const in1 = isInPackage(pkg1,y,m,day);
-                    const in2 = isInPackage(pkg2,y,m,day);
-                    const in3 = isInPackage(pkg3,y,m,day);
-                    const in4 = isInPackage(pkg4,y,m,day);
-                    const in5 = isInPackage(pkg5,y,m,day);
-                    const in6 = isInPackage(pkg6,y,m,day);
-                    const in7 = isInPackage(pkg7,y,m,day);
-                    const in8 = isInPackage(pkg8,y,m,day);
-                    const in9 = isInPackage(pkg9,y,m,day);
-                    const in10 = isInPackage(pkg10,y,m,day);
-                    const in11 = isInPackage(pkg11,y,m,day);
-                    const inL = isLesson(y,m,day);
-                    const isW = (new Date(y,m,day).getDay()===0 || new Date(y,m,day).getDay()===6);
-                    let cls = isW ? "weekend" : "";
-                    if (in1 && inL) cls = "both1";
-                    else if (in2 && inL) cls = "both2";
-                    else if (in3 && inL) cls = "both3";
-                    else if (in4 && inL) cls = "both4";
-                    else if (in5 && inL) cls = "both5";
-                    else if (in6 && inL) cls = "both6";
-                    else if (in7 && inL) cls = "both7";
-                    else if (in8 && inL) cls = "both8";
-                    else if (in9 && inL) cls = "both9";
-                    else if (in10 && inL) cls = "both10";
-                    else if (in11 && inL) cls = "both10";
-                    else if (in1) cls = "p1";
-                    else if (in2) cls = "p2";
-                    else if (in3) cls = "p3";
-                    else if (in4) cls = "p4";
-                    else if (in5) cls = "p5";
-                    else if (in6) cls = "p6";
-                    else if (in7) cls = "p7";
-                    else if (in8) cls = "p8";
-                    else if (in9) cls = "p9";
-                    else if (in10) cls = "p10";
-                    else if (in11) cls = "p10";
-                    else if (inL) cls = "lesson";
-                    html += `<td class="${cls}">${day}</td>`;
+            for (let i = 0; i < total; i++) {
+                if (i >= off && day <= dim) {
+                    const dateStr = formatDate(y, m, day);
+                    const pkg = getPackageInfo(dateStr);
+                    const hasLes = isLesson(dateStr);
+                    const dateObj = new Date(y, m, day);
+                    const isWk = dateObj.getDay() === 0 || dateObj.getDay() === 6;
+
+                    let classes = "day-cell h-8 rounded-lg flex items-center justify-center text-xs font-semibold transition-all duration-150 cursor-pointer hover:scale-105 ";
+                    
+                    if (pkg) {
+                        classes += `${pkg.colorClass} `;
+                    } else if (isWk) {
+                        classes += "weekend-day ";
+                    } else {
+                        classes += "text-slate-600 hover:bg-slate-100 ";
+                    }
+
+                    if (hasLes) {
+                        classes += "has-lesson ";
+                    }
+
+                    let statusText = [];
+                    if (pkg) statusText.push(`${pkg.name}`);
+                    if (hasLes) statusText.push("Занятие Матвея");
+                    if (isWk && !pkg) statusText.push("Выходной");
+                    if (statusText.length === 0) statusText.push("Свободный день");
+
+                    const fullStatus = statusText.join(" • ");
+                    const readableDate = `${day} ${monthNames[m]} ${y}`;
+
+                    html += `
+                        <div class="${classes}" 
+                             data-date="${readableDate}"
+                             data-status="${fullStatus}">
+                            ${day}
+                        </div>
+                    `;
                     day++;
                 } else {
-                    let pm = m===0 ? 11 : m-1;
-                    let py = m===0 ? y-1 : y;
-                    let pDim = getDaysInMonth(py,pm);
-                    let pDay = pDim - (off - i - 1);
-                    html += `<td class="other-month">${pDay}</td>`;
+                    html += `<div class="h-8"></div>`;
                 }
-                if (i%7===6) html += "</tr>";
             }
-            html += `</tbody></table></div>`;
+
+            html += `</div></div>`;
             return html;
+        }
+
+        function showInfo(date, status) {
+            const bar = document.getElementById("info-bar");
+            document.getElementById("info-date").textContent = date;
+            document.getElementById("info-status").textContent = status;
+            bar.classList.remove("hidden");
+        }
+
+        function hideInfo() {
+            const bar = document.getElementById("info-bar");
+            bar.classList.add("hidden");
         }
 
         function render() {
             const container = document.getElementById("calendar-container");
             container.innerHTML = "";
-            for (let m=0; m<12; m++) container.innerHTML += createMonthCalendar(year,m);
+            for (let m = 0; m < 12; m++) {
+                container.innerHTML += createMonthCard(year, m);
+            }
         }
+
+        const container = document.getElementById("calendar-container");
+        container.addEventListener("mouseover", (e) => {
+            const dayCell = e.target.closest(".day-cell");
+            if (dayCell && dayCell.dataset.date) {
+                showInfo(dayCell.dataset.date, dayCell.dataset.status);
+            }
+        });
+
+        container.addEventListener("mouseout", (e) => {
+            const dayCell = e.target.closest(".day-cell");
+            if (dayCell) {
+                hideInfo();
+            }
+        });
+
         render();
     </script>
 </body>
