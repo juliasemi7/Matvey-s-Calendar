@@ -3,190 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matvey's Calendar - 2026</title>
+    <title>2026 — Matvey's Calendar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
     <style>
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1e40af;
-            --bg-main: #f8fafc;
-            --card-bg: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --weekend-bg: #fef2f2;
-            --weekend-text: #dc2626;
-            
-            /* Package Colors (Soft Modern Pastels) */
-            --pkg1-bg: rgba(167, 243, 208, 0.4);
-            --pkg1-border: #059669;
-            --pkg2-bg: rgba(191, 219, 254, 0.4);
-            --pkg2-border: #2563eb;
-            --pkg3-bg: rgba(221, 214, 254, 0.4);
-            --pkg3-border: #7c3aed;
-            --pkg4-bg: rgba(254, 215, 170, 0.4);
-            --pkg4-border: #ea580c;
-            --pkg5-bg: rgba(254, 202, 202, 0.4);
-            --pkg5-border: #dc2626;
-            --pkg6-bg: rgba(253, 230, 138, 0.4);
-            --pkg6-border: #d97706;
-            --pkg7-bg: rgba(204, 251, 241, 0.4);
-            --pkg7-border: #0d9488;
-            --pkg8-bg: rgba(224, 231, 255, 0.4);
-            --pkg8-border: #4f46e5;
-            --pkg9-bg: rgba(251, 207, 232, 0.4);
-            --pkg9-border: #db2777;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-        }
-
         body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            line-height: 1.6;
-            padding: 30px 20px;
-        }
-
-        .container {
-            max-width: 1480px;
-            margin: 0 auto;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 40px;
-            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-            color: white;
-            padding: 36px 20px;
-            border-radius: 24px;
-            box-shadow: 0 10px 30px -5px rgba(59, 130, 246, 0.3);
-        }
-
-        h1 {
-            font-size: 3rem;
-            margin-bottom: 6px;
-            font-weight: 800;
-            letter-spacing: -0.025em;
-        }
-
-        .year-label {
-            font-size: 1.25rem;
-            font-weight: 500;
-            opacity: 0.9;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
-
-        .calendar-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 24px;
-            margin-bottom: 20px;
-        }
-
-        .month-container {
-            background-color: var(--card-bg);
-            border-radius: 18px;
-            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
-            overflow: hidden;
-            border: 1px solid rgba(226, 232, 240, 0.8);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .month-container:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.08);
-        }
-
-        .month-header {
+            font-family: 'Plus Jakarta Sans', sans-serif;
             background: #f8fafc;
-            color: var(--text-main);
-            padding: 16px;
-            text-align: center;
-            font-size: 1.25rem;
-            font-weight: 700;
-            border-bottom: 1px solid #e2e8f0;
+            color: #0f172a;
+            min-height: 100vh;
         }
 
-        .calendar {
-            width: 100%;
-            padding: 14px;
-            border-collapse: collapse;
-        }
+        .pkg-1 { background-color: rgba(144, 238, 144, 0.4); font-weight: 600; }
+        .pkg-2 { background-color: rgba(173, 216, 230, 0.5); font-weight: 600; }
+        .pkg-3 { background-color: rgba(230, 230, 250, 0.7); font-weight: 600; }
+        .pkg-4 { background-color: rgba(255, 182, 193, 0.5); font-weight: 600; }
+        .pkg-5 { background-color: rgba(255, 160, 122, 0.5); font-weight: 600; }
 
-        .calendar th {
-            color: var(--text-muted);
-            font-weight: 600;
-            padding: 8px 4px;
-            font-size: 0.85rem;
-            text-align: center;
-        }
-
-        .calendar th.weekend-header {
-            color: var(--weekend-text);
-        }
-
-        .calendar td {
-            text-align: center;
-            padding: 8px 4px;
-            font-size: 0.92rem;
-            border-radius: 8px;
-            transition: all 0.2s;
+        .has-lesson {
+            outline: 2px solid #2563eb;
+            outline-offset: -2px;
+            font-weight: 800 !important;
             position: relative;
-            width: 40px;
-            height: 40px;
-            font-weight: 500;
         }
 
-        .calendar td.weekend {
-            color: var(--weekend-text);
-            background-color: var(--weekend-bg);
-            font-weight: 600;
+        .has-lesson::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            width: 5px;
+            height: 5px;
+            background-color: #2563eb;
+            border-radius: 50%;
         }
 
-        .calendar td.other-month {
-            color: #cbd5e1;
-            background: transparent;
+        .weekend-day {
+            background-color: #fff1f2;
+            color: #e11d48;
         }
-
-        .calendar td.pkg-1 { background-color: var(--pkg1-bg); }
-        .calendar td.pkg-2 { background-color: var(--pkg2-bg); }
-        .calendar td.pkg-3 { background-color: var(--pkg3-bg); }
-        .calendar td.pkg-4 { background-color: var(--pkg4-bg); }
-        .calendar td.pkg-5 { background-color: var(--pkg5-bg); }
-        .calendar td.pkg-6 { background-color: var(--pkg6-bg); }
-        .calendar td.pkg-7 { background-color: var(--pkg7-bg); }
-        .calendar td.pkg-8 { background-color: var(--pkg8-bg); }
-        .calendar td.pkg-9 { background-color: var(--pkg9-bg); }
-
-        .calendar td.lesson {
-            font-weight: 800;
-            box-shadow: inset 0 0 0 2.5px var(--lesson-border, #1e3a8a);
-        }
-
-        .calendar td.lesson.pkg-1 { --lesson-border: var(--pkg1-border); }
-        .calendar td.lesson.pkg-2 { --lesson-border: var(--pkg2-border); }
-        .calendar td.lesson.pkg-3 { --lesson-border: var(--pkg3-border); }
-        .calendar td.lesson.pkg-4 { --lesson-border: var(--pkg4-border); }
-        .calendar td.lesson.pkg-5 { --lesson-border: var(--pkg5-border); }
-        .calendar td.lesson.pkg-6 { --lesson-border: var(--pkg6-border); }
-        .calendar td.lesson.pkg-7 { --lesson-border: var(--pkg7-border); }
-        .calendar td.lesson.pkg-8 { --lesson-border: var(--pkg8-border); }
-        .calendar td.lesson.pkg-9 { --lesson-border: var(--pkg9-border); }
     </style>
 </head>
-<body>
-    <div class="container">
-        <header>
-            <h1>2026</h1>
-            <div class="year-label">Matvey's Calendar</div>
+<body class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-6">
+        <header class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col items-center justify-center text-center gap-2">
+            <span class="px-3.5 py-1 rounded-lg bg-indigo-600 text-white font-extrabold text-sm tracking-wide">2026</span>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Matvey's Calendar</h1>
         </header>
 
         <main>
-            <div class="calendar-grid" id="calendar-container"></div>
+            <div id="calendar-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
         </main>
     </div>
 
@@ -195,165 +70,126 @@
         const dayNames = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
         const year = 2026;
 
-        // Timezone-safe working-day generator
-        function generatePackageDates(startDateStr, count = 20, skipRange = null) {
-            let dates = [];
-            let parts = startDateStr.split('-');
-            let curr = new Date(parts[0], parts[1] - 1, parts[2]);
-
-            while (dates.length < count) {
-                let dayOfWeek = curr.getDay();
-                let y = curr.getFullYear();
-                let m = String(curr.getMonth() + 1).padStart(2, '0');
-                let d = String(curr.getDate()).padStart(2, '0');
-                let dateStr = `${y}-${m}-${d}`;
-
-                let isSkipped = false;
-                if (skipRange && dateStr >= skipRange.start && dateStr <= skipRange.end) {
-                    isSkipped = true;
-                }
-
-                if (dayOfWeek !== 0 && dayOfWeek !== 6 && !isSkipped) {
-                    dates.push(dateStr);
-                }
-                curr.setDate(curr.getDate() + 1);
-            }
-            return dates;
-        }
-
-        const pkg1 = [
-            "2026-02-04","2026-02-05","2026-02-06",
-            "2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13",
-            "2026-02-16","2026-02-17","2026-02-18","2026-02-19","2026-02-20",
-            "2026-02-23","2026-02-24","2026-02-25","2026-02-26","2026-02-27",
-            "2026-03-02","2026-03-03"
+        const packages = [
+            { id: 1, name: "Пакет 1", colorClass: "pkg-1", days: [
+                "2026-02-04","2026-02-05","2026-02-06",
+                "2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13",
+                "2026-02-16","2026-02-17","2026-02-18","2026-02-19","2026-02-20",
+                "2026-02-23","2026-02-24","2026-02-25","2026-02-26","2026-02-27",
+                "2026-03-02","2026-03-03"
+            ]},
+            { id: 2, name: "Пакет 2", colorClass: "pkg-2", days: [
+                "2026-03-04","2026-03-05","2026-03-06",
+                "2026-03-09","2026-03-10","2026-03-11","2026-03-12","2026-03-13",
+                "2026-03-16","2026-03-17","2026-03-18","2026-03-19","2026-03-20",
+                "2026-03-23","2026-03-24","2026-03-25","2026-03-26","2026-03-27",
+                "2026-03-30","2026-03-31"
+            ]},
+            { id: 3, name: "Пакет 3", colorClass: "pkg-3", days: [
+                "2026-04-01","2026-04-02","2026-04-03",
+                "2026-04-06","2026-04-07","2026-04-08","2026-04-09","2026-04-10",
+                "2026-04-13","2026-04-14","2026-04-15","2026-04-16","2026-04-17",
+                "2026-04-20","2026-04-21","2026-04-22","2026-04-23","2026-04-24",
+                "2026-04-27","2026-04-28"
+            ]},
+            { id: 4, name: "Пакет 4", colorClass: "pkg-4", days: [
+                "2026-04-29","2026-04-30",
+                "2026-05-04","2026-05-05","2026-05-06","2026-05-07","2026-05-08",
+                "2026-05-11","2026-05-12","2026-05-13","2026-05-14","2026-05-15",
+                "2026-05-18","2026-05-19","2026-05-20","2026-05-21","2026-05-22",
+                "2026-05-25","2026-05-26","2026-05-27"
+            ]},
+            { id: 5, name: "Пакет 5 (Ноябрь)", colorClass: "pkg-5", days: [
+                "2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06",
+                "2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13",
+                "2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20",
+                "2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"
+            ]}
         ];
 
-        const pkg2 = [
-            "2026-03-04","2026-03-05","2026-03-06",
-            "2026-03-09","2026-03-10","2026-03-11","2026-03-12","2026-03-13",
-            "2026-03-16","2026-03-17","2026-03-18","2026-03-19","2026-03-20",
-            "2026-03-23","2026-03-24","2026-03-25","2026-03-26","2026-03-27",
-            "2026-03-30","2026-03-31"
-        ];
-
-        const pkg3 = [
-            "2026-04-01","2026-04-02","2026-04-03",
-            "2026-04-06","2026-04-07","2026-04-08","2026-04-09","2026-04-10",
-            "2026-04-13","2026-04-14","2026-04-15","2026-04-16","2026-04-17",
-            "2026-04-20","2026-04-21","2026-04-22","2026-04-23","2026-04-24",
-            "2026-04-27","2026-04-28"
-        ];
-
-        const pkg4 = [
-            "2026-04-29","2026-04-30",
-            "2026-05-04","2026-05-05","2026-05-06","2026-05-07","2026-05-08",
-            "2026-05-11","2026-05-12","2026-05-13","2026-05-14","2026-05-15",
-            "2026-05-18","2026-05-19","2026-05-20","2026-05-21","2026-05-22",
-            "2026-05-25","2026-05-26","2026-05-27"
-        ];
-
-        const pkg5 = generatePackageDates("2026-05-28", 20);
-        const pkg6Dates = generatePackageDates("2026-06-29", 20, { start: "2026-07-18", end: "2026-07-29" });
-        const pkg7 = generatePackageDates("2026-08-10", 20);
-        const pkg8 = generatePackageDates("2026-09-07", 20);
-        const pkg9 = generatePackageDates("2026-10-05", 20);
-
-        function getLessonsForPackage(pkgDates) {
-            let lessonDates = [];
-            for (let dateStr of pkgDates) {
-                let parts = dateStr.split('-');
-                let dt = new Date(parts[0], parts[1] - 1, parts[2]);
-                let dow = dt.getDay(); // 1 - Mon, 3 - Wed
-                if ((dow === 1 || dow === 3) && lessonDates.length < 8) {
-                    lessonDates.push(dateStr);
-                }
-            }
-            return lessonDates;
-        }
-
-        const lessons1 = getLessonsForPackage(pkg1);
-        const lessons2 = getLessonsForPackage(pkg2);
-        const lessons3 = getLessonsForPackage(pkg3);
-        const lessons4 = getLessonsForPackage(pkg4);
-        const lessons5 = getLessonsForPackage(pkg5);
-        const lessons6 = getLessonsForPackage(pkg6Dates);
-        const lessons7 = getLessonsForPackage(pkg7);
-        const lessons8 = getLessonsForPackage(pkg8);
-        const lessons9 = getLessonsForPackage(pkg9);
-
-        const allPackages = [
-            { dates: pkg1, lessons: lessons1, cls: 'pkg-1' },
-            { dates: pkg2, lessons: lessons2, cls: 'pkg-2' },
-            { dates: pkg3, lessons: lessons3, cls: 'pkg-3' },
-            { dates: pkg4, lessons: lessons4, cls: 'pkg-4' },
-            { dates: pkg5, lessons: lessons5, cls: 'pkg-5' },
-            { dates: pkg6Dates, lessons: lessons6, cls: 'pkg-6' },
-            { dates: pkg7, lessons: lessons7, cls: 'pkg-7' },
-            { dates: pkg8, lessons: lessons8, cls: 'pkg-8' },
-            { dates: pkg9, lessons: lessons9, cls: 'pkg-9' }
+        const lessons = [
+            // Пакет 1
+            "2026-02-04","2026-02-09","2026-02-11","2026-02-16",
+            "2026-02-18","2026-02-23","2026-02-25","2026-03-02",
+            // Пакет 2
+            "2026-03-04","2026-03-09","2026-03-11","2026-03-16",
+            "2026-03-18","2026-03-23","2026-03-25","2026-03-30",
+            // Пакет 3
+            "2026-04-01","2026-04-06","2026-04-08","2026-04-13",
+            "2026-04-15","2026-04-20","2026-04-22","2026-04-27",
+            // Пакет 4
+            "2026-04-29","2026-05-04","2026-05-06","2026-05-11",
+            "2026-05-13","2026-05-18","2026-05-20","2026-05-25",
+            // Пакет 5 (Ноябрь)
+            "2026-11-02","2026-11-04","2026-11-09","2026-11-11",
+            "2026-11-16","2026-11-18","2026-11-23","2026-11-25"
         ];
 
         function getDaysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
         function getFirstDayOfMonth(y, m) { const d = new Date(y, m, 1).getDay(); return d === 0 ? 6 : d - 1; }
         function formatDate(y, m, d) { return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`; }
 
-        function createMonthCalendar(y, m) {
+        function getPackageInfo(dateStr) {
+            for (let pkg of packages) {
+                if (pkg.days.includes(dateStr)) return pkg;
+            }
+            return null;
+        }
+
+        function isLesson(dateStr) { return lessons.includes(dateStr); }
+
+        function createMonthCard(y, m) {
             const dim = getDaysInMonth(y, m);
             const off = getFirstDayOfMonth(y, m);
             const total = Math.ceil((off + dim) / 7) * 7;
-            
-            let html = `<div class="month-container"><div class="month-header">${monthNames[m]} ${y}</div><table class="calendar"><thead><tr>`;
-            for (let i = 0; i < dayNames.length; i++) {
-                const isW = (i >= 5);
-                html += `<th class="${isW ? 'weekend-header' : ''}">${dayNames[i]}</th>`;
-            }
-            html += `</thead><tbody>`;
-            
-            let day = 1;
-            let nextMonthDay = 1;
 
+            let html = `
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm transition-all duration-200 hover:shadow-md">
+                <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+                    <h3 class="font-bold text-slate-800">${monthNames[m]}</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-slate-100 text-slate-400 rounded-md">${y}</span>
+                </div>
+                <div class="grid grid-cols-7 gap-1 text-center mb-1">
+            `;
+
+            dayNames.forEach((wd, idx) => {
+                const isWk = idx >= 5;
+                html += `<div class="text-xs font-bold ${isWk ? 'text-rose-500' : 'text-slate-400'} py-1">${wd}</div>`;
+            });
+
+            html += `</div><div class="grid grid-cols-7 gap-1 text-center">`;
+
+            let day = 1;
             for (let i = 0; i < total; i++) {
-                if (i % 7 === 0) html += "<tr>";
-                
                 if (i >= off && day <= dim) {
                     const dateStr = formatDate(y, m, day);
-                    const dt = new Date(y, m, day);
-                    const isW = (dt.getDay() === 0 || dt.getDay() === 6);
+                    const pkg = getPackageInfo(dateStr);
+                    const hasLes = isLesson(dateStr);
+                    const dateObj = new Date(y, m, day);
+                    const isWk = dateObj.getDay() === 0 || dateObj.getDay() === 6;
+
+                    let classes = "day-cell h-8 rounded-lg flex items-center justify-center text-xs font-semibold transition-all duration-150 cursor-pointer hover:scale-105 ";
                     
-                    let pkgClass = "";
-                    let isLessonDay = false;
-                    
-                    for (let pkg of allPackages) {
-                        if (pkg.dates.includes(dateStr)) {
-                            pkgClass = pkg.cls;
-                            if (pkg.lessons.includes(dateStr)) {
-                                isLessonDay = true;
-                            }
-                            break;
-                        }
+                    if (pkg) {
+                        classes += `${pkg.colorClass} `;
+                    } else if (isWk) {
+                        classes += "weekend-day ";
+                    } else {
+                        classes += "text-slate-600 hover:bg-slate-100 ";
                     }
-                    
-                    let cssClasses = [];
-                    if (isW) cssClasses.push("weekend");
-                    if (pkgClass) cssClasses.push(pkgClass);
-                    if (isLessonDay) cssClasses.push("lesson");
-                    
-                    html += `<td class="${cssClasses.join(' ')}">${day}</td>`;
+
+                    if (hasLes) {
+                        classes += "has-lesson ";
+                    }
+
+                    html += `<div class="${classes}">${day}</div>`;
                     day++;
-                } else if (i < off) {
-                    let pm = m === 0 ? 11 : m - 1;
-                    let py = m === 0 ? y - 1 : y;
-                    let pDim = getDaysInMonth(py, pm);
-                    let pDay = pDim - (off - i - 1);
-                    html += `<td class="other-month">${pDay}</td>`;
                 } else {
-                    html += `<td class="other-month">${nextMonthDay}</td>`;
-                    nextMonthDay++;
+                    html += `<div class="h-8"></div>`;
                 }
-                if (i % 7 === 6) html += "</tr>";
             }
-            html += `</tbody></table></div>`;
+
+            html += `</div></div>`;
             return html;
         }
 
@@ -361,7 +197,7 @@
             const container = document.getElementById("calendar-container");
             container.innerHTML = "";
             for (let m = 0; m < 12; m++) {
-                container.innerHTML += createMonthCalendar(year, m);
+                container.innerHTML += createMonthCard(year, m);
             }
         }
 
