@@ -3,70 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2026 - Расписание Ирины</title>
+    <title>2026 — Matvey's Calendar</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            background: #f8fafc;
             color: #0f172a;
             min-height: 100vh;
         }
 
-        .pkg-1 { background-color: rgba(144, 238, 144, 0.35); }
-        .pkg-2 { background-color: rgba(173, 216, 230, 0.4); }
-        .pkg-3 { background-color: rgba(230, 230, 250, 0.5); }
-        .pkg-4 { background-color: rgba(255, 255, 153, 0.45); }
-        .pkg-5 { background-color: rgba(255, 182, 193, 0.4); }
-        .pkg-6 { background-color: rgba(216, 191, 216, 0.45); }
-        .pkg-7 { background-color: rgba(255, 218, 185, 0.5); }
-        .pkg-8 { background-color: rgba(152, 251, 152, 0.45); }
-        .pkg-9 { background-color: rgba(147, 197, 253, 0.45); }
-        .pkg-10 { background-color: rgba(167, 243, 208, 0.5); }
-        .pkg-11 { background-color: rgba(196, 181, 253, 0.45); }
-        .pkg-12 { background-color: rgba(251, 207, 232, 0.5); }
+        /* Package styling */
+        .pkg-1 { background-color: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+        .pkg-2 { background-color: #f3e8ff; color: #581c87; border: 1px solid #d8b4fe; }
+        .pkg-3 { background-color: #ffedd5; color: #7c2d12; border: 1px solid #fdba74; }
+        .pkg-4 { background-color: #ccfbf1; color: #134e4a; border: 1px solid #5eead4; }
+        .pkg-5 { background-color: #ffe4e6; color: #881337; border: 1px solid #fecdd3; }
+        .pkg-6 { background-color: #e0e7ff; color: #3730a3; border: 1px solid #a5b4fc; }
+        .pkg-7 { background-color: #fef3c7; color: #78350f; border: 1px solid #fde68a; }
+        .pkg-8 { background-color: #fae8ff; color: #86198f; border: 1px solid #f0abfc; }
+        .pkg-9 { background-color: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
+        .pkg-10 { background-color: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+        .pkg-11 { background-color: #fce7f3; color: #9d174d; border: 1px solid #fbcfe8; }
 
-        .lesson-border {
-            box-shadow: inset 0 0 0 2.5px #1d4ed8, 0 4px 12px rgba(29, 78, 216, 0.15);
-            font-weight: 800;
-            transform: scale(1.05);
-            z-index: 10;
+        /* Lesson Indicator */
+        .has-lesson {
+            outline: 2px solid #2563eb;
+            outline-offset: -2px;
+            font-weight: 800 !important;
+            position: relative;
+        }
+
+        .has-lesson::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            width: 5px;
+            height: 5px;
+            background-color: #2563eb;
+            border-radius: 50%;
+        }
+
+        .weekend-day {
+            background-color: #fff1f2;
+            color: #e11d48;
         }
 
         .frozen-day {
-            background-color: rgba(241, 245, 249, 0.9);
+            background-color: #f1f5f9;
             color: #94a3b8;
             font-style: italic;
-            box-shadow: inset 0 0 0 1px #cbd5e1;
         }
 
-        .day-cell {
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .day-cell:hover {
-            transform: scale(1.1);
-            z-index: 20;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        .holiday-day {
+            background-color: #fef2f2;
+            color: #b91c1c;
+            border: 1px dashed #fca5a5;
+            font-style: italic;
         }
     </style>
 </head>
-<body class="py-12 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto">
-        <header class="text-center mb-12 bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white py-12 px-6 rounded-3xl shadow-2xl relative overflow-hidden">
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.15),transparent_50%)]"></div>
-            <div class="relative z-10">
-                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-2">2026</h1>
-                <h2 class="text-2xl sm:text-4xl font-bold tracking-tight opacity-95">Irina's Calendar</h2>
-            </div>
+<body class="py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-6">
+        
+        <header class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col items-center justify-center text-center gap-2">
+            <span class="px-3.5 py-1 rounded-lg bg-indigo-600 text-white font-extrabold text-sm tracking-wide">2026</span>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Matvey's Calendar</h1>
         </header>
 
+        <div id="info-bar" class="hidden transition-all duration-200 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-md flex items-center justify-between text-sm">
+            <span id="info-date" class="font-bold text-indigo-300"></span>
+            <span id="info-status" class="bg-slate-800 px-3 py-1 rounded-lg text-xs font-semibold text-slate-200"></span>
+        </div>
+
         <main>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 max-w-5xl mx-auto" id="calendar-container"></div>
+            <div id="calendar-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
         </main>
 
-        <footer class="text-center text-slate-400 text-sm mt-12 pt-6 border-t border-slate-200/80 font-medium">
-            <p>© 2026 Расписание Ирины. Все права защищены.</p>
+        <footer class="text-center py-4 text-xs font-medium text-slate-400">
+            © 2026 Matvey's Calendar
         </footer>
     </div>
 
@@ -75,239 +103,228 @@
         const dayNames = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
         const year = 2026;
 
-        const pkg1 = [
-            "2026-01-22","2026-01-23","2026-01-26","2026-01-27","2026-01-28","2026-01-29","2026-01-30",
-            "2026-02-02","2026-02-03","2026-02-04","2026-02-05","2026-02-06",
-            "2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13",
-            "2026-02-16","2026-02-17","2026-02-18"
-        ];
-
-        const pkg2 = [
-            "2026-02-19","2026-02-20",
-            "2026-02-23","2026-02-24","2026-02-25","2026-02-26","2026-02-27",
-            "2026-03-02","2026-03-03","2026-03-04","2026-03-05","2026-03-06",
-            "2026-03-09","2026-03-10","2026-03-11","2026-03-12","2026-03-13",
-            "2026-03-16","2026-03-17","2026-03-18"
-        ];
-
-        const pkg3 = [
-            "2026-03-19","2026-03-20",
-            "2026-03-23","2026-03-24","2026-03-25","2026-03-26","2026-03-27",
-            "2026-03-30","2026-03-31","2026-04-01","2026-04-02","2026-04-03",
-            "2026-04-06","2026-04-07","2026-04-08","2026-04-09","2026-04-10",
-            "2026-04-13","2026-04-14","2026-04-15"
-        ];
-
-        const pkg4 = [
-            "2026-04-16","2026-04-17",
-            "2026-04-20","2026-04-21","2026-04-22","2026-04-23","2026-04-24",
-            "2026-04-27","2026-04-28","2026-04-29","2026-04-30",
-            "2026-05-04","2026-05-05","2026-05-06",
-            "2026-05-26","2026-05-27","2026-05-28","2026-05-29",
-            "2026-06-01"
-        ];
-
-        const pkg5 = [
-            "2026-06-02","2026-06-03","2026-06-04","2026-06-05",
-            "2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12",
-            "2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-19",
-            "2026-06-22","2026-06-23","2026-06-24","2026-06-25","2026-06-26",
-            "2026-06-29"
-        ];
-
-        const pkg6 = [
-            "2026-06-30",
-            "2026-07-01","2026-07-02","2026-07-03",
-            "2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10",
-            "2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17",
-            "2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24",
-            "2026-07-27"
-        ];
-
-        const pkg7 = [
-            "2026-07-28","2026-07-29","2026-07-30","2026-07-31",
-            "2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07",
-            "2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14",
-            "2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21",
-            "2026-08-24"
-        ];
-
-        const pkg8 = [
-            "2026-08-25","2026-08-26","2026-08-27","2026-08-28",
-            "2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04",
-            "2026-09-07","2026-09-08","2026-09-09","2026-09-10","2026-09-11",
-            "2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18",
-            "2026-09-21"
-        ];
-
-        const pkg9 = [
-            "2026-09-22","2026-09-23","2026-09-24","2026-09-25",
-            "2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02",
-            "2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09",
-            "2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16",
-            "2026-10-19"
-        ];
-
-        const pkg10 = [
-            "2026-10-20","2026-10-21","2026-10-22","2026-10-23",
-            "2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30",
-            "2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06",
-            "2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13",
-            "2026-11-16"
-        ];
-
-        // Пакет 11: 17 ноября – 14 декабря 2026 (20 рабочих дней)
-        const pkg11 = [
-            "2026-11-17","2026-11-18","2026-11-19","2026-11-20",
-            "2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27",
-            "2026-11-30",
-            "2026-12-01","2026-12-02","2026-12-03","2026-12-04",
-            "2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11",
-            "2026-12-14"
-        ];
-
-        // Пакет 12: 15 января – 11 февраля 2027 (20 рабочих дней)
-        const pkg12 = [
-            "2026-01-15","2026-01-16",
-            "2026-01-19","2026-01-20","2026-01-21","2026-01-22","2026-01-23",
-            "2026-01-26","2026-01-27","2026-01-28","2026-01-29","2026-01-30",
-            "2026-02-02","2026-02-03","2026-02-04","2026-02-05","2026-02-06",
-            "2026-02-09","2026-02-10","2026-02-11"
+        const packages = [
+            { id: 1, name: "Пакет 1", colorClass: "pkg-1", days: [
+                "2026-02-04","2026-02-05","2026-02-06",
+                "2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13",
+                "2026-02-16","2026-02-17","2026-02-18","2026-02-19","2026-02-20",
+                "2026-02-23","2026-02-24","2026-02-25","2026-02-26","2026-02-27",
+                "2026-03-02","2026-03-03"
+            ]},
+            { id: 2, name: "Пакет 2", colorClass: "pkg-2", days: [
+                "2026-03-04","2026-03-05","2026-03-06",
+                "2026-03-09","2026-03-10","2026-03-11","2026-03-12","2026-03-13",
+                "2026-03-16","2026-03-17","2026-03-18","2026-03-19","2026-03-20",
+                "2026-03-23","2026-03-24","2026-03-25","2026-03-26","2026-03-27",
+                "2026-03-30","2026-03-31"
+            ]},
+            { id: 3, name: "Пакет 3", colorClass: "pkg-3", days: [
+                "2026-04-01","2026-04-02","2026-04-03",
+                "2026-04-06","2026-04-07","2026-04-08","2026-04-09","2026-04-10",
+                "2026-04-13","2026-04-14","2026-04-15","2026-04-16","2026-04-17",
+                "2026-04-20","2026-04-21","2026-04-22","2026-04-23","2026-04-24",
+                "2026-04-27","2026-04-28"
+            ]},
+            { id: 4, name: "Пакет 4", colorClass: "pkg-4", days: [
+                "2026-04-29","2026-04-30",
+                "2026-05-04","2026-05-05","2026-05-06","2026-05-07","2026-05-08",
+                "2026-05-11","2026-05-12","2026-05-13","2026-05-14","2026-05-15",
+                "2026-05-18","2026-05-19","2026-05-20","2026-05-21","2026-05-22",
+                "2026-05-25","2026-05-26"
+            ]},
+            { id: 5, name: "Пакет 5 (Июнь)", colorClass: "pkg-5", days: [
+                "2026-06-01","2026-06-02","2026-06-03","2026-06-04","2026-06-05",
+                "2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12",
+                "2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-19",
+                "2026-06-22","2026-06-23","2026-06-24","2026-06-25","2026-06-26",
+                "2026-06-29"
+            ]},
+            { id: 6, name: "Пакет 6 (Июль-Август)", colorClass: "pkg-6", days: [
+                "2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-03",
+                "2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10",
+                "2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17",
+                "2026-08-03","2026-08-05"
+            ]},
+            { id: 7, name: "Пакет 7 (Август-Сентябрь)", colorClass: "pkg-7", days: [
+                "2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14",
+                "2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21",
+                "2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28",
+                "2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04"
+            ]},
+            { id: 8, name: "Пакет 8 (Сентябрь)", colorClass: "pkg-8", days: [
+                "2026-09-07","2026-09-08","2026-09-09","2026-09-10","2026-09-11",
+                "2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18",
+                "2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25",
+                "2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02"
+            ]},
+            { id: 9, name: "Пакет 9 (Октябрь)", colorClass: "pkg-9", days: [
+                "2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09",
+                "2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16",
+                "2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23",
+                "2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30"
+            ]},
+            { id: 10, name: "Пакет 10 (Ноябрь)", colorClass: "pkg-10", days: [
+                "2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06",
+                "2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13",
+                "2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20",
+                "2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"
+            ]},
+            { id: 11, name: "Пакет 11 (Ноябрь-Декабрь)", colorClass: "pkg-11", days: [
+                "2026-11-30",
+                "2026-12-01","2026-12-02","2026-12-03","2026-12-04",
+                "2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11",
+                "2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18",
+                "2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25"
+            ]}
         ];
 
         const frozenDays = [
-            "2025-12-30","2025-12-31",
-            "2026-01-01","2026-01-02","2026-01-05","2026-01-06","2026-01-07",
-            "2026-01-08","2026-01-09","2026-01-12","2026-01-13","2026-01-14"
+            "2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24",
+            "2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31"
+        ];
+
+        const holidays = [
+            "2026-12-31",
+            "2027-01-01","2027-01-04","2027-01-05","2027-01-06","2027-01-07",
+            "2027-01-08","2027-01-11"
         ];
 
         const lessons = [
-            "2026-01-22","2026-01-27","2026-01-29","2026-02-03",
-            "2026-02-05","2026-02-10","2026-02-12","2026-02-17",
-            "2026-02-19","2026-02-24","2026-02-26","2026-03-03",
-            "2026-03-05","2026-03-10","2026-03-12","2026-03-17",
-            "2026-03-19","2026-03-24","2026-03-26","2026-03-31",
-            "2026-04-02","2026-04-07","2026-04-09","2026-04-14",
-            "2026-04-16","2026-04-21","2026-04-23","2026-04-28",
-            "2026-04-30","2026-05-05",
-            "2026-05-26","2026-05-28",
-            "2026-06-02","2026-06-04","2026-06-09","2026-06-11",
-            "2026-06-16","2026-06-18","2026-06-23","2026-06-25",
-            "2026-06-30","2026-07-02","2026-07-07","2026-07-09",
-            "2026-07-14","2026-07-16","2026-07-21","2026-07-23",
-            "2026-07-28","2026-07-30","2026-08-04","2026-08-06",
-            "2026-08-11","2026-08-13","2026-08-18","2026-08-20",
-            "2026-08-25","2026-08-27","2026-09-01","2026-09-03",
-            "2026-09-08","2026-09-10","2026-09-15","2026-09-17",
-            "2026-09-22","2026-09-24","2026-09-29","2026-10-01",
-            "2026-10-06","2026-10-08","2026-10-13","2026-10-15",
-            "2026-10-20","2026-10-22","2026-10-27","2026-10-29",
-            "2026-11-03","2026-11-05","2026-11-10","2026-11-12",
-            // пакет 11 (вт + чт)
-            "2026-11-17","2026-11-19","2026-11-24","2026-11-26",
-            "2026-12-01","2026-12-03","2026-12-08","2026-12-10",
-            // пакет 12 (январь-февраль) — 8 занятий
-            "2026-01-15","2026-01-19","2026-01-21","2026-01-26",
-            "2026-01-28","2026-02-02","2026-02-04","2026-02-09"
+            // Пакет 1
+            "2026-02-04","2026-02-09","2026-02-11","2026-02-16","2026-02-18","2026-02-23","2026-02-25","2026-03-02",
+            // Пакет 2
+            "2026-03-04","2026-03-09","2026-03-11","2026-03-16","2026-03-18","2026-03-23","2026-03-25","2026-03-30",
+            // Пакет 3
+            "2026-04-01","2026-04-06","2026-04-08","2026-04-13","2026-04-15","2026-04-20","2026-04-22","2026-04-27",
+            // Пакет 4
+            "2026-04-29","2026-05-04","2026-05-06","2026-05-11","2026-05-13","2026-05-18","2026-05-20","2026-05-25",
+            // Пакет 5 (Июнь)
+            "2026-06-01","2026-06-03","2026-06-08","2026-06-10","2026-06-15","2026-06-17","2026-06-22","2026-06-24",
+            // Пакет 6 (Июль-Август)
+            "2026-06-29","2026-07-01","2026-07-06","2026-07-08","2026-07-13","2026-07-15","2026-08-03","2026-08-05",
+            // Пакет 7 (Август-Сентябрь)
+            "2026-08-10","2026-08-12","2026-08-17","2026-08-19","2026-08-24","2026-08-26","2026-08-31","2026-09-02",
+            // Пакет 8 (Сентябрь)
+            "2026-09-07","2026-09-09","2026-09-14","2026-09-16","2026-09-21","2026-09-23","2026-09-28","2026-09-30",
+            // Пакет 9 (Октябрь)
+            "2026-10-05","2026-10-07","2026-10-12","2026-10-14","2026-10-19","2026-10-21","2026-10-26","2026-10-28",
+            // Пакет 10 (Ноябрь)
+            "2026-11-02","2026-11-04","2026-11-09","2026-11-11","2026-11-16","2026-11-18","2026-11-23","2026-11-25",
+            // Пакет 11 (Декабрь) — 28 и 30 декабря занятия есть
+            "2026-11-30","2026-12-02","2026-12-07","2026-12-09","2026-12-14","2026-12-16","2026-12-21","2026-12-23",
+            "2026-12-28","2026-12-30"
         ];
 
-        function getDaysInMonth(y,m) { return new Date(y, m+1, 0).getDate(); }
-        function getFirstDayOfMonth(y,m) { const d = new Date(y,m,1).getDay(); return d===0 ? 6 : d-1; }
-        function formatDate(y,m,d) { return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
-        function isInPackage(pkg, y,m,d) { return pkg.includes(formatDate(y,m,d)); }
-        function isLesson(y,m,d) { return lessons.includes(formatDate(y,m,d)); }
-        function isFrozen(y,m,d) { return frozenDays.includes(formatDate(y,m,d)); }
+        function getDaysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
+        function getFirstDayOfMonth(y, m) { const d = new Date(y, m, 1).getDay(); return d === 0 ? 6 : d - 1; }
+        function formatDate(y, m, d) { return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`; }
 
-        function createMonthCalendar(y,m) {
-            const dim = getDaysInMonth(y,m);
-            const off = getFirstDayOfMonth(y,m);
-            const total = Math.ceil((off + dim)/7)*7;
-            
-            let html = `
-                <div class="bg-white/90 backdrop-blur-md rounded-3xl shadow-lg border border-slate-200/80 overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
-                    <div class="bg-gradient-to-r from-slate-50 to-slate-100 text-slate-800 font-extrabold text-center py-4 text-base border-b border-slate-200/60 tracking-wide uppercase">
-                        ${monthNames[m]} ${y}
-                    </div>
-                    <div class="p-5">
-                        <table class="w-full border-collapse">
-                            <thead>
-                                <tr class="border-b border-slate-100">
-            `;
-            
-            for (let wd of dayNames) {
-                const isW = (wd === "Сб" || wd === "Вс");
-                html += `<th class="py-2.5 text-xs font-bold ${isW ? 'text-red-500' : 'text-slate-400'}">${wd}</th>`;
+        function getPackageInfo(dateStr) {
+            for (let pkg of packages) {
+                if (pkg.days.includes(dateStr)) return pkg;
             }
-            html += `</tr></thead><tbody>`;
-            
+            return null;
+        }
+
+        function isLesson(dateStr) { return lessons.includes(dateStr); }
+        function isFrozen(dateStr) { return frozenDays.includes(dateStr); }
+        function isHoliday(dateStr) { return holidays.includes(dateStr); }
+
+        function createMonthCard(y, m) {
+            const dim = getDaysInMonth(y, m);
+            const off = getFirstDayOfMonth(y, m);
+            const total = Math.ceil((off + dim) / 7) * 7;
+
+            let html = `
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm transition-all duration-200 hover:shadow-md">
+                <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+                    <h3 class="font-bold text-slate-800">${monthNames[m]}</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-slate-100 text-slate-400 rounded-md">${y}</span>
+                </div>
+                <div class="grid grid-cols-7 gap-1 text-center mb-1">
+            `;
+
+            dayNames.forEach((wd, idx) => {
+                const isWk = idx >= 5;
+                html += `<div class="text-xs font-bold ${isWk ? 'text-rose-500' : 'text-slate-400'} py-1">${wd}</div>`;
+            });
+
+            html += `</div><div class="grid grid-cols-7 gap-1 text-center">`;
+
             let day = 1;
             for (let i = 0; i < total; i++) {
-                if (i % 7 === 0) html += "<tr>";
                 if (i >= off && day <= dim) {
-                    const inP1 = isInPackage(pkg1, y, m, day);
-                    const inP2 = isInPackage(pkg2, y, m, day);
-                    const inP3 = isInPackage(pkg3, y, m, day);
-                    const inP4 = isInPackage(pkg4, y, m, day);
-                    const inP5 = isInPackage(pkg5, y, m, day);
-                    const inP6 = isInPackage(pkg6, y, m, day);
-                    const inP7 = isInPackage(pkg7, y, m, day);
-                    const inP8 = isInPackage(pkg8, y, m, day);
-                    const inP9 = isInPackage(pkg9, y, m, day);
-                    const inP10 = isInPackage(pkg10, y, m, day);
-                    const inP11 = isInPackage(pkg11, y, m, day);
-                    const inP12 = isInPackage(pkg12, y, m, day);
-                    const hasLesson = isLesson(y, m, day);
-                    const frozen = isFrozen(y, m, day);
-                    const isWeekend = (new Date(y, m, day).getDay() === 0 || new Date(y, m, day).getDay() === 6);
+                    const dateStr = formatDate(y, m, day);
+                    const pkg = getPackageInfo(dateStr);
+                    const hasLes = isLesson(dateStr);
+                    const isFrz = isFrozen(dateStr);
+                    const isHol = isHoliday(dateStr);
+                    const dateObj = new Date(y, m, day);
+                    const isWk = dateObj.getDay() === 0 || dateObj.getDay() === 6;
 
-                    let pkgBg = "";
-                    if (inP1) pkgBg = "pkg-1";
-                    else if (inP2) pkgBg = "pkg-2";
-                    else if (inP3) pkgBg = "pkg-3";
-                    else if (inP4) pkgBg = "pkg-4";
-                    else if (inP5) pkgBg = "pkg-5";
-                    else if (inP6) pkgBg = "pkg-6";
-                    else if (inP7) pkgBg = "pkg-7";
-                    else if (inP8) pkgBg = "pkg-8";
-                    else if (inP9) pkgBg = "pkg-9";
-                    else if (inP10) pkgBg = "pkg-10";
-                    else if (inP11) pkgBg = "pkg-11";
-                    else if (inP12) pkgBg = "pkg-12";
-
-                    let cls;
-                    if (frozen) {
-                        cls = "frozen-day rounded-xl";
-                    } else if (hasLesson) {
-                        cls = pkgBg ? `lesson-border ${pkgBg} text-slate-900 rounded-xl` : "lesson-border bg-white text-blue-700 rounded-xl";
-                    } else if (pkgBg) {
-                        cls = `${pkgBg} font-semibold rounded-xl`;
-                    } else if (isWeekend) {
-                        cls = "bg-red-50/80 text-red-600 font-medium rounded-xl";
+                    let classes = "day-cell h-8 rounded-lg flex items-center justify-center text-xs font-semibold transition-all duration-150 cursor-pointer hover:scale-105 ";
+                    
+                    if (isHol && !hasLes) {
+                        classes += "holiday-day ";
+                    } else if (isFrz) {
+                        classes += "frozen-day ";
+                    } else if (pkg) {
+                        classes += `${pkg.colorClass} `;
+                    } else if (isWk) {
+                        classes += "weekend-day ";
                     } else {
-                        cls = "font-medium hover:bg-slate-50 rounded-xl text-slate-700";
+                        classes += "text-slate-600 hover:bg-slate-100 ";
                     }
 
-                    html += `<td><div class="day-cell w-9 h-9 mx-auto my-1 flex items-center justify-center text-sm cursor-default ${cls}">${day}</div></td>`;
+                    if (hasLes) {
+                        classes += "has-lesson ";
+                    }
+
+                    let statusText = [];
+                    if (isHol && !hasLes) statusText.push("Праздник");
+                    else if (isFrz) statusText.push("Заморозка / пауза");
+                    else if (pkg) statusText.push(`${pkg.name}`);
+                    if (hasLes) statusText.push("Занятие Матвея");
+                    if (isWk && !pkg && !isFrz && !isHol) statusText.push("Выходной");
+                    if (statusText.length === 0) statusText.push("Свободный день");
+
+                    const fullStatus = statusText.join(" • ");
+                    const readableDate = `${day} ${monthNames[m]} ${y}`;
+
+                    html += `
+                        <div class="${classes}" 
+                             data-date="${readableDate}"
+                             data-status="${fullStatus}">
+                            ${day}
+                        </div>
+                    `;
                     day++;
                 } else {
-                    let prevMonth = m === 0 ? 11 : m - 1;
-                    let prevYear = m === 0 ? y - 1 : y;
-                    let daysPrev = getDaysInMonth(prevYear, prevMonth);
-                    let prevDay = daysPrev - (off - i - 1);
-                    html += `<td><div class="w-9 h-9 mx-auto my-1 flex items-center justify-center rounded-xl text-sm text-slate-300 font-medium">${prevDay}</div></td>`;
+                    html += `<div class="h-8"></div>`;
                 }
-                if (i % 7 === 6) html += "</tr>";
             }
-            html += `</tbody></table></div></div>`;
+
+            html += `</div></div>`;
             return html;
         }
 
-        function renderCalendar() {
+        function showInfo(date, status) {
+            const bar = document.getElementById("info-bar");
+            document.getElementById("info-date").textContent = date;
+            document.getElementById("info-status").textContent = status;
+            bar.classList.remove("hidden");
+        }
+
+        function hideInfo() {
+            const bar = document.getElementById("info-bar");
+            bar.classList.add("hidden");
+        }
+
+        function render() {
             const container = document.getElementById("calendar-container");
             container.innerHTML = "";
-            // December 2025 → December 2026 (13 months) so January is fully visible
+            // Render 2026 plus December 2026 / January 2027 so holidays are visible
             const months = [
-                { y: 2025, m: 11 }, // Декабрь 2025
                 { y: 2026, m: 0 },  // Январь 2026
                 { y: 2026, m: 1 },  // Февраль 2026
                 { y: 2026, m: 2 },  // Март 2026
@@ -319,14 +336,30 @@
                 { y: 2026, m: 8 },  // Сентябрь 2026
                 { y: 2026, m: 9 },  // Октябрь 2026
                 { y: 2026, m: 10 }, // Ноябрь 2026
-                { y: 2026, m: 11 }  // Декабрь 2026
+                { y: 2026, m: 11 }, // Декабрь 2026
+                { y: 2027, m: 0 }   // Январь 2027
             ];
             for (let { y, m } of months) {
-                container.innerHTML += createMonthCalendar(y, m);
+                container.innerHTML += createMonthCard(y, m);
             }
         }
 
-        renderCalendar();
+        const container = document.getElementById("calendar-container");
+        container.addEventListener("mouseover", (e) => {
+            const dayCell = e.target.closest(".day-cell");
+            if (dayCell && dayCell.dataset.date) {
+                showInfo(dayCell.dataset.date, dayCell.dataset.status);
+            }
+        });
+
+        container.addEventListener("mouseout", (e) => {
+            const dayCell = e.target.closest(".day-cell");
+            if (dayCell) {
+                hideInfo();
+            }
+        });
+
+        render();
     </script>
 </body>
 </html>
